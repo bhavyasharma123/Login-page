@@ -54,6 +54,19 @@ app.post('/login', async (req, res) => {
     }
 });
 
+app.get('/admin/users', async (req, res) => {
+    try {
+    
+        const allUsers = await pool.query('SELECT id, username, email FROM users');
+        
+    
+        res.json(allUsers.rows);
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).send("Database Error");
+    }
+});
+
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
